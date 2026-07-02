@@ -1,0 +1,46 @@
+### Health
+GET http://127.0.0.1:8000/health
+
+### Create customer
+POST http://127.0.0.1:8000/customers
+Content-Type: application/json
+
+{
+  "full_name": "Carlos Rivera",
+  "account_number": "ACC-123456",
+  "email": "carlos@example.com"
+}
+
+### Get customer
+GET http://127.0.0.1:8000/customers/1
+
+### Create bill
+POST http://127.0.0.1:8000/customers/1/bills
+Content-Type: application/json
+
+{
+  "billing_year": 2026,
+  "billing_month": 6,
+  "meter_type": "Residential",
+  "base_charge": 25,
+  "usage_items": [
+    {
+      "category": "Electricity",
+      "description": "Monthly electricity usage",
+      "units": 300,
+      "rate_per_unit": 0.25
+    },
+    {
+      "category": "Water",
+      "description": "Monthly water usage",
+      "units": 20,
+      "rate_per_unit": 1.5
+    }
+  ]
+}
+
+### List bills
+GET http://127.0.0.1:8000/customers/1/bills
+
+### Billing summary
+GET http://127.0.0.1:8000/bills/1/summary
